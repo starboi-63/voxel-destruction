@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "voxel-destruction"
+version = "0.1.0"
+description = "A tensorized simulation of elastic deformation, collisions, and fracture in voxel solids."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Tanish Makadia" },
+    { name = "Alexander Thaep" },
+]
+keywords = ["voxel", "simulation", "physics", "xpbd", "fracture", "pytorch"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = [
+    "torch>=2.2",
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+viewer = ["wgpu>=0.31", "rendercanvas>=2.6", "glfw>=2.6", "Pillow>=10"]
+
+[project.urls]
+Repository = "https://github.com/starboi-63/voxel-destruction"
+
+[project.scripts]
+voxel = "voxel_destruction.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["voxel_destruction"]

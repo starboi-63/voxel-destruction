@@ -1,0 +1,37 @@
+{
+    "title": "Rigid Knight Collision",
+
+    "voxels": {
+        "h": 1.0,
+        "density": 1.0
+    },
+
+    "simulation": {
+        "k": 100000.0,
+
+        "dt-1": 360,
+
+        "ground_y": 0.0,
+
+        "self_collide": true,
+        "do_fracture": true,
+
+        "tensile_yield": 0.01
+    },
+
+    "objects": [
+        {
+            "mesh": "assets/character/chr_knight.vox",
+
+            "velocity": [75.0, 0.0, 0.0]
+        },
+
+        {
+            "mesh": "assets/character/chr_knight.vox",
+
+            "translate": [40.0, 0.0, 0.0],
+
+            "velocity": [-75.0, 0.0, 0.0]
+        }
+    ]
+}
